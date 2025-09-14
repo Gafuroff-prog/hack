@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Modal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+
+  <!-- Asosiy katta blok -->
+  <div class="bg-[#004070] text-white p-16 rounded-2xl flex flex-col md:flex-row items-center gap-16 max-w-6xl mx-auto mt-16">
+    <!-- Doktor rasmi -->
+    <img src="65a7c7bdc6ad6f5abef9ca13_Врач гл-p-500.png" alt="doctor" class="w-72 rounded-lg">
+
+    <!-- Matn va button -->
+    <div class="text-center md:text-left">
+      <h1 class="text-3xl font-bold mb-3">Ещё не приняли решение?</h1>
+      <p class="mb-5 text-lg">Запишитесь на консультацию специалиста</p>
+      <button class="btn bg-white text-[#004070] text-lg px-8 py-3 rounded-xl" onclick="document.getElementById('my_modal_3').showModal()">
+        Записаться на консультацию
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <dialog id="my_modal_3" class="modal">
+    <div class="modal-box max-w-lg">
+      <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+      </form>
+      <h3 class="text-2xl font-bold text-center mb-6">Заполните форму, мы с вами свяжемся</h3>
+
+      <!-- Form inputs -->
+      <form id="consultationForm">
+        <input type="text" placeholder="Имя" class="input input-bordered w-full mb-4" required>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="px-3 py-2 bg-gray-100 rounded-md flex items-center gap-2">
+            +998
+          </span>
+          <input type="tel" placeholder="78 777 82 82" class="input input-bordered w-full" required>
+        </div>
+
+        <label class="block mb-2 text-gray-600">Что вас интересует?</label>
+        <select class="select select-bordered w-full mb-6" required>
+          <option disabled selected>Выберите услугу</option>
+          <option>Программа диагностики Basic</option>
+          <option>Программа диагностики Silver</option>
+          <option>Программа диагностики Gold</option>
+          <option>Программа диагностики Platinum</option>
+          <option>Программа женский «Light»</option>
+        </select>
+
+        <!-- Submit -->
+        <button type="submit" class="btn bg-[#004070] text-white w-full rounded-xl py-3 text-lg">ОТПРАВИТЬ</button>
+      </form>
+
+      <p class="text-xs text-center mt-4 text-gray-500">
+        Нажимая на кнопку вы соглашаетесь на 
+        <a href="#" class="text-blue-500 underline">обработку персональных данных</a>
+      </p>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script>
+    document.getElementById("consultationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("my_modal_3").close();
+      Toastify({
+        text: "✅ Заявка успешно отправлена!",
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "#004070",
+        stopOnFocus: true
+      }).showToast();
+    });
+  </script>
+</body>
+</html>

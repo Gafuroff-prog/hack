@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Врачи</title>
+  <link rel="stylesheet" href="vrachi.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body>
+  <h1 class="mainTxt">Врачи</h1>
+
+  <div class="swiper vrachiSwiper">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Choi Sung Woon</h1>
+        <p>Главный врач (Семейный врач)</p>
+        <div class="stage">Стаж: 25 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Турсунов Рустам Русланович</h1>
+        <p>Врач Кардиолог</p>
+        <div class="stage">Стаж работы: 27 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Камилова Барно Кадиркуловна</h1>
+        <p>Врач Офтальмолог</p>
+        <div class="stage">Стаж работы: 32 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Мирзаева Мухтабар Эгамбергановна</h1>
+        <p>Врач Гинеколог</p>
+        <div class="stage">Стаж работы: 22 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Бердиёров Дилшод Джуракулович</h1>
+        <p>Врач Стоматолог</p>
+        <div class="stage">Стаж работы: 20 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Хошимова Шохиста Хошимовна</h1>
+        <p>Врач Лаборант</p>
+        <div class="stage">Стаж работы: 13 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Минглиев Дилшод Игамкулович</h1>
+        <p>Врач Эндоскопист</p>
+        <div class="stage">Стаж работы: 10 лет</div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="vrachFon.svg" alt="">
+        <h1>Салаватов Руслан Шавкатович</h1>
+        <p>Врач Радиолог</p>
+        <div class="stage">Стаж работы: 6 лет</div>
+      </div>
+
+    </div>
+
+    <!-- Navigatsiya tugmalari -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+
+    <!-- Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper('.vrachiSwiper', {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: {
+        delay: 2000,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+  </script>
+</body>
+</html>
